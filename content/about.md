@@ -24,7 +24,7 @@ dobrze rozumieć przepływ danych i integracje pomiędzy warstwą użytkownika a
 
 ## Technologie i obszary
 
-- C#, .NET, Entity Framework i Dapper
+- {{< tag-link tag="C#" taxonomy="c-sharp" >}}, .NET, Entity Framework i Dapper
 - Microservices, DDD, CQRS i Modular Monolith
 - Apache Kafka, RabbitMQ i Azure Service Bus
 - PostgreSQL, Microsoft SQL Server i Oracle

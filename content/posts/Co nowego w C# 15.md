@@ -1,5 +1,6 @@
 +++
 title = 'Co nowego w C# 15'
+tags = ['c-sharp']
 +++
 
 ## Wprowadzenie

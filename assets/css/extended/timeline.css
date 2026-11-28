@@ -114,6 +114,22 @@ body:has(.about-profile) .post-header {
   line-height: 1.6;
 }
 
+.about-tag-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.about-tag-link:hover,
+.about-tag-link:focus-visible {
+  color: var(--secondary);
+  text-decoration-color: currentColor;
+}
+
 @media (max-width: 640px) {
   .about-profile {
     min-height: 340px;

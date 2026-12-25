@@ -42,9 +42,13 @@ dobrze rozumieć przepływ danych i integracje pomiędzy warstwą użytkownika a
     <div class="timeline-marker"></div>
     <div class="timeline-content">
       <h3>Senior Software Developer · Future Processing</h3>
-      <p>Realizuję usługi od fazy początkowej aż do wdrożenia produkcyjnego. Rozwijam rozwiązania
-      w oparciu o .NET, C#, mikroserwisy i modularny monolit, współpracując z zespołami
-      wykorzystującymi Angular, Azure, Docker, RabbitMQ i PostgreSQL.</p>
+      <p>Rozwijam mikroserwis będący głównym silnikiem finansowym systemu do obsługi zadłużenia
+      w branży zarządzania wierzytelnościami. Skróciłem czas wykonywania testów integracyjnych
+      o 60%. We współpracy z innymi zespołami ustalam i wdrażam kontrakty API oraz integracyjne,
+      a także rozwijam aplikację frontendową w Angularze. W codziennej pracy stosuję agentowe
+      podejście do wytwarzania oprogramowania wspieranego przez AI i korzystam z .NET, C#, Azure,
+      Docker, RabbitMQ, PostgreSQL, Grafana oraz OpenShift. Utrzymuję system i obsługuję zgłoszenia
+      ze środowiska produkcyjnego.</p>
     </div>
   </article>
 

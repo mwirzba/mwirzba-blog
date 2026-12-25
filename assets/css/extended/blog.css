@@ -208,20 +208,6 @@ button:focus-visible {
   background: var(--blog-accent);
 }
 
-.about-profile {
-  border-radius: var(--radius);
-  box-shadow: none;
-  background: var(--entry);
-}
-
-.about-profile-photo {
-  padding: 0;
-  border-radius: 2px;
-  background: var(--entry);
-  box-shadow: none;
-  filter: saturate(0.8);
-}
-
 @media (max-width: 680px) {
   .main {
     padding-top: 2.5rem;

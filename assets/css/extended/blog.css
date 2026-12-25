@@ -1,0 +1,244 @@
+:root {
+  --gap: 24px;
+  --content-gap: 1.25rem;
+  --nav-width: 1080px;
+  --main-width: 1000px;
+  --header-height: 68px;
+  --footer-height: 68px;
+  --radius: 3px;
+  --theme: #f1f5f7;
+  --entry: #fbfcfd;
+  --primary: #172e3f;
+  --secondary: #536a7b;
+  --tertiary: #c7d4dd;
+  --content: #263d4d;
+  --code-block-bg: #142b3b;
+  --code-bg: #e7eef2;
+  --border: #d3dee5;
+  --blog-accent: #a94f3b;
+  --blog-accent-soft: #e7a27c;
+}
+
+:root[data-theme="dark"] {
+  --theme: #152631;
+  --entry: #1b303d;
+  --primary: #edf3f5;
+  --secondary: #b0c0ca;
+  --tertiary: #405663;
+  --content: #dbe5e9;
+  --code-block-bg: #10212b;
+  --code-bg: #253a46;
+  --border: #344a57;
+  --blog-accent: #f0ad91;
+  --blog-accent-soft: #d17a58;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  color: #fff;
+  background: var(--blog-accent);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blog-accent);
+  outline-offset: 4px;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  background: var(--theme);
+}
+
+.header-nav {
+  max-width: calc(var(--nav-width) + var(--gap) * 2);
+}
+
+.logo a {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.menu a {
+  font-size: 0.94rem;
+}
+
+.menu .active {
+  text-decoration-color: var(--blog-accent);
+}
+
+.main {
+  max-width: calc(var(--main-width) + var(--gap) * 2);
+  padding-top: clamp(2.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.home-page {
+  --display-font: Georgia, "Times New Roman", serif;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.57fr);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 7rem);
+  padding: 0 0 clamp(3rem, 7vw, 5.75rem);
+}
+
+.home-intro h1 {
+  max-width: 15ch;
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(3rem, 6.1vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+}
+
+.home-portrait {
+  position: relative;
+  width: min(100%, 310px);
+  justify-self: end;
+  margin: 0;
+}
+
+.home-portrait::before {
+  position: absolute;
+  z-index: -1;
+  top: 1rem;
+  right: -1rem;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--tertiary);
+  content: "";
+}
+
+.home-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 34%;
+  filter: saturate(0.76);
+}
+
+.home-featured-post {
+  padding: 1.45rem 0 0;
+  border-top: 2px solid var(--blog-accent-soft);
+}
+
+.home-featured-post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  color: var(--secondary);
+  font-size: 0.82rem;
+}
+
+.home-featured-post h2 {
+  max-width: 22ch;
+  margin: 0.85rem 0 0.6rem;
+  font-family: var(--display-font);
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.home-featured-post h2 a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.home-featured-post h2 a:hover {
+  color: var(--blog-accent);
+}
+
+.home-featured-post > p,
+.home-empty-posts {
+  max-width: 62ch;
+  margin: 0 0 1.15rem;
+  color: var(--secondary);
+  line-height: 1.75;
+}
+
+.home-featured-post > p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.post-single .post-title,
+.page-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.post-single .post-content {
+  line-height: 1.8;
+}
+
+.post-content code {
+  color: var(--content);
+}
+
+.experience-timeline::before {
+  background: var(--tertiary);
+}
+
+.timeline-marker {
+  border-color: var(--theme);
+  background: var(--blog-accent);
+}
+
+@media (max-width: 680px) {
+  .main {
+    padding-top: 2.5rem;
+  }
+
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.3rem;
+  }
+
+  .home-intro h1 {
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .home-portrait {
+    width: min(78%, 300px);
+    justify-self: start;
+    margin-left: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

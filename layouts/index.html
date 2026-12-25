@@ -1,0 +1,28 @@
+{{- define "main" -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $latest := first 1 (sort $posts "Date" "desc") -}}
+
+<div class="home-page">
+  <section class="home-intro" aria-labelledby="home-title">
+    <h1 id="home-title">{{ site.Title }}</h1>
+    <figure class="home-portrait">
+      <img src="{{ "images/mateusz-wirzba.png" | relURL }}" alt="Mateusz Wirzba" width="480" height="480">
+    </figure>
+  </section>
+
+  {{- range $latest }}
+  <article class="home-featured-post">
+    <div class="home-featured-post__meta">
+      {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{- end }}
+      {{- if .ReadingTime }}
+      <span>{{ .ReadingTime }} min</span>
+      {{- end }}
+    </div>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify | htmlUnescape }}</p>
+  </article>
+  {{- end }}
+</div>
+{{- end -}}

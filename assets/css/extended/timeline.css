@@ -1,15 +1,15 @@
 .experience-timeline {
   position: relative;
-  margin: 2rem 0 3rem;
+  margin: 2rem 0 3.5rem;
 }
 
 .experience-timeline::before {
   content: "";
   position: absolute;
-  top: 0.75rem;
-  bottom: 0.75rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
   left: 10.25rem;
-  width: 2px;
+  width: 1px;
   background: var(--border);
 }
 
@@ -17,73 +17,112 @@
   display: grid;
   grid-template-columns: 9.25rem 2rem 1fr;
   align-items: start;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .timeline-date {
-  padding-top: 0.15rem;
+  padding-top: 0.2rem;
   color: var(--secondary);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
   text-align: right;
 }
 
 .timeline-marker {
   position: relative;
   z-index: 1;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin: 0.35rem auto 0;
-  border: 3px solid var(--theme);
+  width: 0.65rem;
+  height: 0.65rem;
+  margin: 0.4rem auto 0;
+  border: 2px solid var(--theme);
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--blog-accent);
+  box-shadow: 0 0 0 1px var(--blog-accent);
 }
 
 .timeline-content h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 650;
 }
 
 .timeline-content p {
+  max-width: 68ch;
   margin: 0;
   color: var(--secondary);
+  line-height: 1.75;
 }
 
 .about-profile {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.5fr);
   align-items: center;
-  justify-content: center;
-  min-height: 380px;
-  margin: 1.5rem 0 2.5rem;
-  padding: 3rem clamp(1.5rem, 6vw, 4.5rem);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--entry);
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.08);
+  gap: clamp(2rem, 6vw, 5rem);
+  margin: 0 0 clamp(3rem, 6vw, 5rem);
+  padding: 0 0 clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--border);
   color: var(--primary);
-  text-align: center;
+  text-align: left;
 }
 
 body:has(.about-profile) .post-header {
   display: none;
 }
 
+body:has(.about-profile) .post-single {
+  max-width: 920px;
+}
+
+body:has(.about-profile) .post-content {
+  max-width: 76ch;
+  margin-inline: auto;
+  line-height: 1.8;
+}
+
+body:has(.about-profile) .post-content h2 {
+  margin: 3.25rem 0 1.35rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+body:has(.about-profile) .post-content > p {
+  max-width: 72ch;
+}
+
+body:has(.about-profile) #technologie-i-obszary + ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+body:has(.about-profile) #technologie-i-obszary + ul li {
+  margin: 0;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
 .about-profile-photo {
-  width: 128px;
-  height: 128px;
-  flex: none;
-  margin-bottom: 1.35rem;
-  padding: 7px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin: 0;
   object-fit: cover;
-  object-position: center 28%;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #4a6ff3 5%, #63d6df 100%);
-  box-shadow: 0 0.5rem 1.5rem rgba(3, 10, 30, 0.35);
+  object-position: center 34%;
+  border-radius: 2px;
+  filter: saturate(0.76);
 }
 
 .about-profile-content {
-  max-width: 980px;
+  max-width: 700px;
 }
 
 .about-profile-content p,
@@ -92,26 +131,28 @@ body:has(.about-profile) .post-header {
 }
 
 .about-profile-eyebrow {
-  margin-bottom: 1.25rem !important;
-  color: var(--secondary);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin-bottom: 1rem !important;
+  color: var(--blog-accent);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .about-profile-content h1 {
-  max-width: 950px;
-  font-size: clamp(1.9rem, 4vw, 3.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  max-width: 20ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
 }
 
 .about-profile-description {
-  margin-top: 1.25rem !important;
+  max-width: 45ch;
+  margin-top: 1.3rem !important;
   color: var(--secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.75;
 }
 
 .about-tag-link {
@@ -132,21 +173,25 @@ body:has(.about-profile) .post-header {
 
 @media (max-width: 640px) {
   .about-profile {
-    min-height: 340px;
-    padding: 2.5rem 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding-bottom: 2.5rem;
   }
 
   .about-profile-photo {
-    width: 112px;
-    height: 112px;
+    width: min(78%, 300px);
   }
 
   .about-profile-eyebrow {
-    margin-bottom: 1rem !important;
+    margin-bottom: 0.8rem !important;
   }
 
   .about-profile-content h1 {
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    font-size: clamp(2.2rem, 9vw, 3rem);
+  }
+
+  body:has(.about-profile) #technologie-i-obszary + ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .experience-timeline::before {
